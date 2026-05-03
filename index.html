@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>五子棋</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-stage" aria-label="五子棋棋盘">
+        <div class="topbar">
+          <div>
+            <p class="eyebrow">Gomoku</p>
+            <h1>五子棋</h1>
+          </div>
+          <div class="top-actions">
+            <button class="icon-button" id="undoButton" type="button" title="反悔" aria-label="反悔">
+              ↶
+            </button>
+            <button class="icon-button" id="restartButton" type="button" title="重新开始" aria-label="重新开始">
+              ↻
+            </button>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board-shadow" aria-hidden="true"></div>
+          <div class="board" id="board" role="grid" aria-label="15乘15五子棋棋盘"></div>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="status-block">
+          <span class="status-label">当前回合</span>
+          <div class="turn-display" id="turnDisplay">
+            <span class="stone mini black"></span>
+            <strong>黑棋</strong>
+          </div>
+          <p class="status-text" id="statusText">黑棋先手，落子开始。</p>
+        </div>
+
+        <div class="control-group" aria-label="游戏模式">
+          <span class="group-title">模式</span>
+          <div class="segmented">
+            <button class="segment active" type="button" data-mode="single">单人</button>
+            <button class="segment" type="button" data-mode="double">双人</button>
+          </div>
+        </div>
+
+        <div class="control-group" aria-label="玩家执棋">
+          <span class="group-title">单人执棋</span>
+          <div class="segmented">
+            <button class="segment active" type="button" data-player="black">黑棋</button>
+            <button class="segment" type="button" data-player="white">白棋</button>
+          </div>
+        </div>
+
+        <div class="score-strip">
+          <div>
+            <span class="stone mini black"></span>
+            <span>黑棋</span>
+            <strong id="blackScore">0</strong>
+          </div>
+          <div>
+            <span class="stone mini white"></span>
+            <span>白棋</span>
+            <strong id="whiteScore">0</strong>
+          </div>
+        </div>
+
+        <div class="moves-panel">
+          <div class="panel-header">
+            <span class="group-title">棋谱</span>
+            <span id="moveCount">0 手</span>
+          </div>
+          <ol id="moveList" class="move-list"></ol>
+        </div>
+      </aside>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
